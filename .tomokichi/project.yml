@@ -1,0 +1,23 @@
+version: 1
+project:
+  name: yohaku
+  type: ios
+  owner: tomokichi
+repository:
+  default_branch: main
+mcp:
+  allowed:
+    - tomokichi-ios-release-mcp
+    - tomokichi-app-store-connect-mcp
+checks:
+  required: ["secret-scan", "diff", "dependency-scan", "test", "build", "device-check", "signing", "testflight-readiness"]
+testing:
+  level: application
+maturity: production
+production:
+  enabled: true
+deployment:
+  type: app-store
+  environments:
+    - development
+    - production
