@@ -40,8 +40,10 @@ jobs:
             abort "missing checks" unless %w[diff secret-scan dependency-scan].all? { |check| checks.include?(check) }
             abort "repeated check" unless checks.uniq == checks
           '
-      - name: Dependency review
-        uses: actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48
-        with:
-          fail-on-severity: high
-          comment-summary-in-pr: never
+      - name: Check Swift package constraints
+        run: |
+          ruby -ryaml -e '
+            packages = YAML.safe_load(File.read("project.yml")).fetch("packages")
+            abort "unreviewed dependency source" unless packages.values.all? { |pkg| pkg.fetch("url").start_with?("https://github.com/") }
+            abort "floating dependency" unless packages.values.all? { |pkg| pkg["from"] || pkg["exactVersion"] || pkg["revision"] }
+          '
