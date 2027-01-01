@@ -16,8 +16,10 @@ concurrency:
 jobs:
   build:
     name: Build (iOS Simulator)
-    # PRs use standard Intel capacity. Keep main on macos-15 for native architecture coverage.
-    runs-on: ${{ github.event_name == 'pull_request' && 'macos-15-intel' || 'macos-15' }}
+    # macOS 26 images default to Xcode 26. macos-15 defaults to Xcode 16.4, which is
+    # below what App Store uploads and Google Mobile Ads 13.4+ require.
+    # PRs use standard Intel capacity. Keep main on arm64 for native architecture coverage.
+    runs-on: ${{ github.event_name == 'pull_request' && 'macos-26-intel' || 'macos-26' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
 
