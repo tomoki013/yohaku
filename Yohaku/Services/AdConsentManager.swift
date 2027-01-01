@@ -106,7 +106,11 @@ final class AdConsentManager {
 
         consentFailure = nil
         guard !mobileAdsInitialized else { return }
-        _ = await MobileAds.shared.start()
+        // The async `start()` hands back a status that is not Sendable, which
+        // Swift 6.1 rejects here. It is not needed, so leave it in the callback.
+        await withCheckedContinuation { continuation in
+            MobileAds.shared.start { @Sendable _ in continuation.resume() }
+        }
         mobileAdsInitialized = true
         AdConfiguration.log.notice("Mobile Ads started.")
     }
