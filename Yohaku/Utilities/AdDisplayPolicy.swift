@@ -26,4 +26,11 @@ enum AdDisplayPolicy {
             !state.isModalPresented &&
             !state.bannerLoadFailed
     }
+
+    /// 30 seconds, doubling up to five minutes. Asking again every few seconds
+    /// while offline or unfilled drains the battery and reads as invalid traffic.
+    static func retryDelay(afterFailures failures: Int) -> Duration {
+        let doublings = min(max(failures - 1, 0), 4)
+        return .seconds(min(30 << doublings, 300))
+    }
 }

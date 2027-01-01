@@ -27,7 +27,7 @@ struct MonthView: View {
 
                     monthGrid
                         .id(DateHelpers.calendar.dateInterval(of: .month, for: displayedMonth)?.start)
-                        .transition(pageTransition)
+                        .transition(.period(direction: slideDirection))
 
                     Divider()
                         .overlay(Color.primary.opacity(0.1))
@@ -39,13 +39,7 @@ struct MonthView: View {
                 .padding(.bottom, 32)
             }
             .scrollBounceBehavior(.basedOnSize)
-            .simultaneousGesture(
-                DragGesture(minimumDistance: 30)
-                    .onEnded { value in
-                        guard abs(value.translation.width) > abs(value.translation.height) else { return }
-                        shiftMonth(by: value.translation.width < 0 ? 1 : -1)
-                    }
-            )
+            .onPeriodSwipe(perform: shiftMonth)
             .background(Color(.systemBackground))
             .yohakuBanner(
                 isScreenEligible: isSelected,
@@ -62,35 +56,20 @@ struct MonthView: View {
     }
 
     private var monthSelector: some View {
-        HStack(spacing: 16) {
-            monthButton(systemName: "chevron.backward", value: -1, label: "accessibility.previous_month")
-
+        PeriodSelector(
+            previousLabel: "accessibility.previous_month",
+            nextLabel: "accessibility.next_month",
+            onShift: shiftMonth
+        ) {
             Text(displayedMonth, format: .dateTime.year().month(.wide))
                 .font(.subheadline)
-                .frame(maxWidth: .infinity)
-
-            monthButton(systemName: "chevron.forward", value: 1, label: "accessibility.next_month")
         }
-    }
-
-    private func monthButton(
-        systemName: String,
-        value: Int,
-        label: LocalizedStringKey
-    ) -> some View {
-        Button {
-            shiftMonth(by: value)
-        } label: {
-            Image(systemName: systemName)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .frame(width: 44, height: 44)
-        }
-        .accessibilityLabel(Text(label))
     }
 
     private var monthGrid: some View {
-        LazyVGrid(columns: columns, spacing: 10) {
+        let blocksByDay = DateHelpers.blocksByDay(blocks)
+
+        return LazyVGrid(columns: columns, spacing: 10) {
             ForEach(0..<DateHelpers.leadingEmptyCount(forMonthContaining: displayedMonth), id: \.self) { _ in
                 Color.clear
                     .aspectRatio(1, contentMode: .fit)
@@ -98,26 +77,31 @@ struct MonthView: View {
             }
 
             ForEach(days, id: \.self) { day in
-                dayCell(day)
+                dayCell(day, hasBlocks: blocksByDay[day] != nil)
             }
         }
         .animation(.easeInOut(duration: 0.24), value: displayedMonth)
     }
 
-    private func dayCell(_ day: Date) -> some View {
-        let dayBlocks = blocks.filter { DateHelpers.isSameDay($0.date, day) }
+    private func dayCell(_ day: Date, hasBlocks: Bool) -> some View {
         let isToday = DateHelpers.isSameDay(day, Date())
 
         return Button {
             onSelectDay(day)
         } label: {
             RoundedRectangle(cornerRadius: 2)
-                .fill(dayBlocks.isEmpty ? Color.primary.opacity(0.055) : Color.primary)
+                .fill(hasBlocks ? Color.primary : Color.primary.opacity(0.055))
             .aspectRatio(1, contentMode: .fit)
             .overlay {
                 if isToday {
+                    // On a filled cell a ring in the same colour disappears,
+                    // so it is cut out of the fill instead.
                     RoundedRectangle(cornerRadius: 2)
-                        .stroke(Color.primary.opacity(0.55), lineWidth: 1.5)
+                        .stroke(
+                            hasBlocks ? Color(.systemBackground) : Color.primary.opacity(0.55),
+                            lineWidth: 1.5
+                        )
+                        .padding(hasBlocks ? 4 : 0)
                 }
             }
             .contentShape(Rectangle())
@@ -126,7 +110,7 @@ struct MonthView: View {
         .accessibilityLabel(
             Text(verbatim: String(
                 format: NSLocalizedString(
-                    dayBlocks.isEmpty ? "accessibility.day_no_yohaku %@" : "accessibility.day_has_yohaku %@",
+                    hasBlocks ? "accessibility.day_has_yohaku %@" : "accessibility.day_no_yohaku %@",
                     comment: ""
                 ),
                 day.formatted(date: .long, time: .omitted)
@@ -135,8 +119,8 @@ struct MonthView: View {
     }
 
     private var monthSummary: some View {
-        let count = days.reduce(into: 0) { result, day in
-            result += blocks.filter { DateHelpers.isSameDay($0.date, day) }.count
+        let count = blocks.count {
+            DateHelpers.calendar.isDate($0.date, equalTo: displayedMonth, toGranularity: .month)
         }
 
         return VStack(alignment: .leading, spacing: 10) {
@@ -155,14 +139,7 @@ struct MonthView: View {
         }
     }
 
-    private var pageTransition: AnyTransition {
-        .asymmetric(
-            insertion: .move(edge: slideDirection > 0 ? .trailing : .leading).combined(with: .opacity),
-            removal: .move(edge: slideDirection > 0 ? .leading : .trailing).combined(with: .opacity)
-        )
-    }
-
-    private func shiftMonth(by value: Int) {
+    private func shiftMonth(_ value: Int) {
         guard let shifted = DateHelpers.calendar.date(byAdding: .month, value: value, to: displayedMonth) else {
             return
         }

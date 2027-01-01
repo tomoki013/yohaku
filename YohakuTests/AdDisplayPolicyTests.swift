@@ -42,6 +42,12 @@ final class AdDisplayPolicyTests: XCTestCase {
         XCTAssertFalse(shouldShow(bannerLoadFailed: true))
     }
 
+    func testRetriesBackOffFromThirtySecondsToFiveMinutes() {
+        let delays = (1...6).map { AdDisplayPolicy.retryDelay(afterFailures: $0) }
+        XCTAssertEqual(delays, [30, 60, 120, 240, 300, 300].map { .seconds($0) })
+        XCTAssertEqual(AdDisplayPolicy.retryDelay(afterFailures: 10_000), .seconds(300))
+    }
+
     private func shouldShow(
         entitlementCheckCompleted: Bool = true,
         hasRemovedAds: Bool = false,

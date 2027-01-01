@@ -32,15 +32,11 @@ final class AdConsentManager {
     private(set) var privacyOptionsRequired = false
 
     /// The last reason ads are not on screen, in the operator's words. Shown in
-    /// Settings on TestFlight builds only — see `AppInfo.isTestFlightBuild`.
+    /// Settings on TestFlight builds only — see `AppInfo.isTestFlightBuild()`.
     private(set) var consentFailure: String?
     private(set) var bannerFailure: String?
 
     private var hasStarted = false
-
-    var isReadyForAds: Bool {
-        consentCheckCompleted && canRequestAds && mobileAdsInitialized
-    }
 
     func prepareIfEligible(
         entitlementCheckCompleted: Bool,
@@ -49,12 +45,10 @@ final class AdConsentManager {
         guard entitlementCheckCompleted, !hasRemovedAds, !hasStarted else { return }
         hasStarted = true
 
-        #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-ScreenshotMode") {
+        if LaunchOptions.isScreenshotMode {
             consentCheckCompleted = true
             return
         }
-        #endif
 
         AdConfiguration.log.notice(
             "Preparing ads. appID=\(AdConfiguration.applicationID, privacy: .public) unit=\(AdConfiguration.bannerUnitID, privacy: .public)"
@@ -87,8 +81,6 @@ final class AdConsentManager {
             return
         }
 
-        consentFailure = nil
-
         // UMP presents the configured IDFA explainer before ATT. If no UMP
         // message applies in this region, still make the system ATT choice
         // explicit before the ads SDK can access the advertising identifier.
@@ -97,14 +89,23 @@ final class AdConsentManager {
         }
 
         consentCheckCompleted = true
+        await applyConsent()
+    }
+
+    /// Reads the consent UMP currently holds and starts the ads SDK the first
+    /// time it allows requests — at launch, or later when someone who declined
+    /// changes their mind in the privacy options.
+    private func applyConsent() async {
         privacyOptionsRequired = ConsentInformation.shared.privacyOptionsRequirementStatus == .required
-        guard ConsentInformation.shared.canRequestAds else {
+        canRequestAds = ConsentInformation.shared.canRequestAds
+        guard canRequestAds else {
             AdConfiguration.log.notice("Consent resolved but ads may not be requested.")
             consentFailure = "canRequestAds == false"
             return
         }
 
-        canRequestAds = true
+        consentFailure = nil
+        guard !mobileAdsInitialized else { return }
         _ = await MobileAds.shared.start()
         mobileAdsInitialized = true
         AdConfiguration.log.notice("Mobile Ads started.")
@@ -148,8 +149,7 @@ final class AdConsentManager {
               let controller = await Self.presentingViewController() else { return }
 
         try? await ConsentForm.presentPrivacyOptionsForm(from: controller)
-        privacyOptionsRequired = ConsentInformation.shared.privacyOptionsRequirementStatus == .required
-        canRequestAds = ConsentInformation.shared.canRequestAds
+        await applyConsent()
     }
 
     private static func presentingViewController() async -> UIViewController? {

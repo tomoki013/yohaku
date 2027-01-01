@@ -4,6 +4,7 @@ import StoreKit
 
 struct RootTabView: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(\.requestReview) private var requestReview
     @Query private var blocks: [YohakuBlock]
 
@@ -17,6 +18,7 @@ struct RootTabView: View {
     @State private var displayedDay = Date()
     @State private var displayedWeek = Date()
     @State private var displayedMonth = Date()
+    @State private var lastSeenDate = Date()
     @State private var launchCount = 0
     @State private var didRecordLaunch = false
     @State private var didPresentReflectionThisSession = false
@@ -78,12 +80,20 @@ struct RootTabView: View {
         .tint(.primary)
         .onAppear {
             guard !didRecordLaunch,
-                  !ProcessInfo.processInfo.arguments.contains("-ScreenshotMode") else { return }
+                  !LaunchOptions.isScreenshotMode else { return }
             didRecordLaunch = true
             launchCount = ReviewRequestTracker.recordLaunch()
         }
         .onReceive(NotificationCenter.default.publisher(for: .yohakuBlockPlaced)) { _ in
             considerRequestingReview()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { followCurrentDate() }
+        }
+        .onReceive(
+            NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: DispatchQueue.main)
+        ) { _ in
+            followCurrentDate()
         }
         #if DEBUG
         .task {
@@ -92,13 +102,20 @@ struct RootTabView: View {
         #endif
     }
 
-    private var currentVersion: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1"
+    /// An app reopened the next morning was still showing yesterday under "Today".
+    private func followCurrentDate() {
+        let now = Date()
+        displayedDay = DateHelpers.followingCurrent(.day, displayed: displayedDay, lastSeen: lastSeenDate, now: now)
+        displayedWeek = DateHelpers.followingCurrent(
+            .weekOfYear, displayed: displayedWeek, lastSeen: lastSeenDate, now: now
+        )
+        displayedMonth = DateHelpers.followingCurrent(.month, displayed: displayedMonth, lastSeen: lastSeenDate, now: now)
+        lastSeenDate = now
     }
 
     private func considerRequestingReview() {
         guard !didRequestReviewThisSession,
-              !ProcessInfo.processInfo.arguments.contains("-ScreenshotMode") else { return }
+              !LaunchOptions.isScreenshotMode else { return }
 
         Task { @MainActor in
             // Let the creation sheet finish dismissing before the system sheet
@@ -110,12 +127,12 @@ struct RootTabView: View {
                 now: Date(),
                 launchCount: launchCount,
                 lastRequestedVersion: ReviewRequestTracker.lastRequestedVersion,
-                currentVersion: currentVersion,
+                currentVersion: AppInfo.version,
                 didPresentReflectionThisSession: didPresentReflectionThisSession
             ) else { return }
 
             didRequestReviewThisSession = true
-            ReviewRequestTracker.markRequested(for: currentVersion)
+            ReviewRequestTracker.markRequested(for: AppInfo.version)
             requestReview()
         }
     }

@@ -66,7 +66,7 @@ struct LegalDocumentView: View {
                     LegalWebView(url: localizedURL, language: webLanguage)
                 }
             case .offline:
-                OfflineLegalDocument(titleKey: titleKey, bodyKey: bodyKey)
+                OfflineLegalDocument(titleKey: titleKey, bodyKey: bodyKey, url: localizedURL)
             }
         }
         .navigationTitle(titleKey)
@@ -140,6 +140,7 @@ private struct LegalWebView: UIViewRepresentable {
 private struct OfflineLegalDocument: View {
     let titleKey: LocalizedStringKey
     let bodyKey: LocalizedStringKey?
+    let url: URL
 
     var body: some View {
         ScrollView(showsIndicators: false) {
@@ -172,7 +173,7 @@ private struct OfflineLegalDocument: View {
                     .lineSpacing(8)
                     .textSelection(.enabled)
 
-                Link(destination: AppInfo.officialSiteURL) {
+                Link(destination: url) {
                     Label("legal.retry_online", systemImage: "arrow.clockwise")
                         .font(.footnote.weight(.medium))
                 }

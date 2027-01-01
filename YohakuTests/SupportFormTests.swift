@@ -73,6 +73,34 @@ final class SupportFormTests: XCTestCase {
         XCTAssertTrue(viewModel.canSubmit)
     }
 
+    /// The API measures the subject and the message together, in UTF-16 units.
+    func testTheWholeOutgoingMessageStaysWithinTheAPILimit() {
+        let viewModel = filledViewModel(category: .bug)
+        let overhead = viewModel.outgoingMessage.utf16.count - viewModel.message.utf16.count
+
+        viewModel.message = String(repeating: "あ", count: 5000 - overhead)
+        XCTAssertEqual(viewModel.outgoingMessage.utf16.count, 5000)
+        XCTAssertTrue(viewModel.canSubmit)
+
+        viewModel.message += "あ"
+        XCTAssertFalse(viewModel.canSubmit)
+
+        viewModel.message = String(repeating: "🍵", count: 2500)
+        XCTAssertFalse(viewModel.canSubmit)
+    }
+
+    func testAMessageOfOnlySpacesCannotBeSent() {
+        let viewModel = filledViewModel(category: .bug)
+        viewModel.message = String(repeating: " ", count: 20)
+        XCTAssertFalse(viewModel.canSubmit)
+    }
+
+    func testTheLocaleLeavesOutCalendarAndRegionOverrides() {
+        let overridden = Locale(identifier: "en_US@calendar=japanese;numbers=latn;rg=jpzzzz")
+        XCTAssertEqual(SupportViewModel.apiLocale(overridden), "en_US")
+        XCTAssertEqual(SupportViewModel.apiLocale(Locale(identifier: "ja_JP")), "ja_JP")
+    }
+
     func testStartingANewInquiryClearsTheReplyRequest() {
         let viewModel = filledViewModel(category: .bug)
         viewModel.wantsReply = true
