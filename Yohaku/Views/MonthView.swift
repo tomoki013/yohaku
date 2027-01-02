@@ -25,6 +25,8 @@ struct MonthView: View {
 
                     monthSelector
 
+                    weekdayHeader
+
                     monthGrid
                         .id(DateHelpers.calendar.dateInterval(of: .month, for: displayedMonth)?.start)
                         .transition(.period(direction: slideDirection))
@@ -64,6 +66,22 @@ struct MonthView: View {
             Text(displayedMonth, format: .dateTime.year().month(.wide))
                 .font(.subheadline)
         }
+    }
+
+    /// Stays put while the months slide under it. Hidden from VoiceOver because
+    /// every day already reads out its full date.
+    private var weekdayHeader: some View {
+        LazyVGrid(columns: columns, spacing: 10) {
+            ForEach(Array(DateHelpers.weekdaySymbols().enumerated()), id: \.offset) { _, symbol in
+                Text(verbatim: symbol)
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+            }
+        }
+        .padding(.bottom, -12)
+        .accessibilityHidden(true)
     }
 
     private var monthGrid: some View {
