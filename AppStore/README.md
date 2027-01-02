@@ -27,7 +27,7 @@ Product IDは機能が明確な `removeads` で統一しています。App Store
 - 広告削除購入後はATT・広告SDK・広告要求を開始しない
 - 広告取得失敗、キーボード、モーダル表示中は広告領域を畳む
 - StoreKitの現地価格表示、購入復元、取引更新監視
-- Privacy Manifest、ATT目的文（日英）、暗号化輸出コンプライアンス回答
+- Privacy Manifest、ATT目的文（18言語）、暗号化輸出コンプライアンス回答
 - アプリ内のプライバシーポリシー、利用規約、特商法表記、問い合わせ
 - 日本語・英語の提出文案と審査メモ
 - iPhone 17 Pro Max実寸（1320×2868）の日本語・英語スクリーンショット各4枚
@@ -37,7 +37,7 @@ Product IDは機能が明確な `removeads` で統一しています。App Store
 1. Appsで新規アプリを作成し、Bundle ID `io.tmkch.yohaku` を選択する。
 2. 発行されたApple IDを `project.yml` の `YOHAKU_APP_STORE_ID` に設定し、`xcodegen generate` を実行する。
 3. [metadata-ja.md](metadata-ja.md) と [metadata-en.md](metadata-en.md) を登録する。
-4. 非消耗型IAP `io.tmkch.yohaku.removeads` を作成する。表示名・説明は [iap.md](iap.md) を使い、価格帯は日本で約300円になるものを選ぶ。
+4. 非消耗型IAP `io.tmkch.yohaku.removeads` を作成する。表示名・説明は [iap.md](iap.md) を使い、価格は日本で¥400（公式サイトの規約・`Yohaku.storekit` と同額）。
 5. IAPの審査スクリーンショットに、設定画面の購入カード（商品名とStoreKit価格が見える状態）を登録する。
 6. 初回IAPをアプリ1.0の提出に追加する。
 7. [app-privacy.md](app-privacy.md) を元にプライバシー回答を登録する。Privacy Policy URLとPrivacy Choices URLは `https://yohaku.tmkch.io/privacy`。

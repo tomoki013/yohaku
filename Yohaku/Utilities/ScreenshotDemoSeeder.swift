@@ -7,7 +7,7 @@ enum ScreenshotDemoSeeder {
     private static var hasSeeded = false
 
     static func seedIfRequested(in context: ModelContext) {
-        guard ProcessInfo.processInfo.arguments.contains("-ScreenshotMode"),
+        guard LaunchOptions.isScreenshotMode,
               !hasSeeded else { return }
         hasSeeded = true
 
@@ -51,7 +51,7 @@ enum ScreenshotDemoSeeder {
             )
         }
 
-        if ProcessInfo.processInfo.arguments.contains("-ReflectionPreview"),
+        if LaunchOptions.isReflectionPreview,
            let start = calendar.date(byAdding: .minute, value: -60, to: Date()),
            let end = calendar.date(byAdding: .minute, value: -30, to: Date()) {
             context.insert(

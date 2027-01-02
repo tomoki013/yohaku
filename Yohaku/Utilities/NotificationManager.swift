@@ -1,6 +1,7 @@
 import Foundation
 import UserNotifications
 
+@MainActor
 enum NotificationManager {
     private static let enabledKey = "notificationsEnabled"
 
@@ -15,25 +16,18 @@ enum NotificationManager {
 
     // 最初の余白が置かれた時だけ許可を求め、許可されたらトグルをオンにする。
     // 一度オフが確定した後は何もしない(明示的なオフを尊重する)
-    static func requestInitialAuthorizationIfNeeded(completion: @escaping (Bool) -> Void) {
-        guard !hasStoredPreference else {
-            completion(isEnabled)
-            return
-        }
-        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { granted, _ in
-            DispatchQueue.main.async {
-                UserDefaults.standard.set(granted, forKey: enabledKey)
-                completion(granted)
-            }
-        }
+    static func requestInitialAuthorizationIfNeeded() async -> Bool {
+        guard !hasStoredPreference else { return isEnabled }
+        let granted = await requestAuthorization()
+        UserDefaults.standard.set(granted, forKey: enabledKey)
+        return granted
     }
 
     // トグルをオンにした時に呼ぶ。OS のポップは未確定の時しか出ず、
     // 確定済みなら既存の許可状態がそのまま返る
-    static func requestAuthorization(completion: @escaping (Bool) -> Void) {
-        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { granted, _ in
-            DispatchQueue.main.async { completion(granted) }
-        }
+    static func requestAuthorization() async -> Bool {
+        (try? await UNUserNotificationCenter.current()
+            .requestAuthorization(options: [.alert, .sound])) ?? false
     }
 
     static func schedule(for block: YohakuBlock) {
@@ -68,14 +62,14 @@ enum NotificationManager {
     /// rescheduling the same space does not unexpectedly move its notification.
     /// For a space created at short notice, use half of the remaining time while
     /// keeping at least one minute.
-    static func notificationDate(for startTime: Date, now: Date, blockID: UUID) -> Date? {
+    nonisolated static func notificationDate(for startTime: Date, now: Date, blockID: UUID) -> Date? {
         let remaining = startTime.timeIntervalSince(now)
         guard remaining > 60 else { return nil }
         let leadTime = min(randomizedLeadTime(for: blockID), max(60, remaining / 2))
         return startTime.addingTimeInterval(-leadTime)
     }
 
-    static func randomizedLeadTime(for blockID: UUID) -> TimeInterval {
+    nonisolated static func randomizedLeadTime(for blockID: UUID) -> TimeInterval {
         // Swift's Hashable seed changes between launches, so use a tiny stable
         // hash of the UUID instead. Five buckets map to 3, 4, 5, 6, or 7 minutes.
         let hash = blockID.uuidString.utf8.reduce(UInt64(14_695_981_039_346_656_037)) {

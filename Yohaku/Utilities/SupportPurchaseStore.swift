@@ -17,14 +17,9 @@ final class SupportPurchaseStore {
         if let displayPrice = product?.displayPrice {
             return displayPrice
         }
-        #if DEBUG
         // UI tests launch outside the app scheme's StoreKit session. Mirror
         // the local Yohaku.storekit price only for generated review images.
-        if ProcessInfo.processInfo.arguments.contains("-ScreenshotMode") {
-            return "¥400"
-        }
-        #endif
-        return nil
+        return LaunchOptions.isScreenshotMode ? "¥400" : nil
     }
 
     @ObservationIgnored
@@ -34,7 +29,9 @@ final class SupportPurchaseStore {
         updatesTask = observeTransactions()
         Task {
             await refreshEntitlements()
-            await loadProduct()
+            // Nobody asked to buy anything yet. Being offline at launch only
+            // means no price is shown; `purchase()` asks again and reports.
+            try? await loadProduct()
         }
     }
 
@@ -43,50 +40,15 @@ final class SupportPurchaseStore {
     }
 
     func purchase() async {
-        guard let product else {
-            await loadProduct()
-            guard let product = self.product else { return }
-            await purchase(product)
-            return
-        }
-        await purchase(product)
-    }
+        await perform {
+            if product == nil {
+                try await loadProduct()
+            }
+            guard let product else { throw Product.PurchaseError.productUnavailable }
 
-    func restore() async {
-        isLoading = true
-        defer { isLoading = false }
-
-        do {
-            try await AppStore.sync()
-            await refreshEntitlements()
-        } catch {
-            errorMessage = error.localizedDescription
-        }
-    }
-
-    func clearError() {
-        errorMessage = nil
-    }
-
-    private func loadProduct() async {
-        isLoading = true
-        defer { isLoading = false }
-
-        do {
-            product = try await Product.products(for: [Self.productID]).first
-        } catch {
-            errorMessage = error.localizedDescription
-        }
-    }
-
-    private func purchase(_ product: Product) async {
-        isLoading = true
-        defer { isLoading = false }
-
-        do {
             switch try await product.purchase() {
             case .success(let verification):
-                let transaction = try verified(verification)
+                let transaction = try verification.payloadValue
                 await transaction.finish()
                 await refreshEntitlements()
             case .pending, .userCancelled:
@@ -94,15 +56,43 @@ final class SupportPurchaseStore {
             @unknown default:
                 break
             }
+        }
+    }
+
+    func restore() async {
+        await perform {
+            try await AppStore.sync()
+            await refreshEntitlements()
+        }
+    }
+
+    func clearError() {
+        errorMessage = nil
+    }
+
+    /// Runs something the person asked for: shows progress, and reports any
+    /// failure except their own decision to back out.
+    private func perform(_ operation: () async throws -> Void) async {
+        isLoading = true
+        defer { isLoading = false }
+
+        do {
+            try await operation()
+        } catch StoreKitError.userCancelled {
+            return
         } catch {
             errorMessage = error.localizedDescription
         }
     }
 
+    private func loadProduct() async throws {
+        product = try await Product.products(for: [Self.productID]).first
+    }
+
     private func refreshEntitlements() async {
         var isEntitled = false
         for await entitlement in Transaction.currentEntitlements {
-            guard let transaction = try? verified(entitlement) else { continue }
+            guard let transaction = try? entitlement.payloadValue else { continue }
             if transaction.productID == Self.productID,
                transaction.revocationDate == nil {
                 isEntitled = true
@@ -116,23 +106,10 @@ final class SupportPurchaseStore {
         Task { [weak self] in
             for await update in Transaction.updates {
                 guard let self,
-                      let transaction = try? self.verified(update) else { continue }
+                      let transaction = try? update.payloadValue else { continue }
                 await transaction.finish()
                 await self.refreshEntitlements()
             }
         }
     }
-
-    private func verified<T>(_ result: VerificationResult<T>) throws -> T {
-        switch result {
-        case .verified(let value):
-            return value
-        case .unverified:
-            throw PurchaseVerificationError.failed
-        }
-    }
-}
-
-private enum PurchaseVerificationError: Error {
-    case failed
 }

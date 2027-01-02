@@ -10,35 +10,41 @@
 		012BE91CE516F1A5D2EC1761 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AF7E8F9029F435EED2B26CF /* NotificationManager.swift */; };
 		0158D1BE92CEC2A1AF4575E3 /* SupportFormTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF8525CC5C9523FFB7AD9508 /* SupportFormTests.swift */; };
 		04114A8DA6E57582B28180A6 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 314A97A44EE3FE18D4CCA35A /* SettingsView.swift */; };
+		09118C8426997FCADC51BE0F /* ContactView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01CE751D0880B7C7D8E04FE2 /* ContactView.swift */; };
 		13447149DBF9BD3A3E89B21C /* MonthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2C240DE3A181745C5FFFFF6 /* MonthView.swift */; };
 		1489BB258FE2AD0446CC606E /* ReflectionPromptCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E9627DF73BE475A3497475B /* ReflectionPromptCard.swift */; };
 		14C2462A51DE570345CC0AE0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6F092F0DE75B3E872F3040C3 /* Assets.xcassets */; };
 		1691D8642BC97A213D44EBA9 /* AppearanceMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4EBB3AC8EAA0431723B3466 /* AppearanceMode.swift */; };
 		198DF59EBF2E3F28BA0F5173 /* ScreenshotDemoSeeder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44CAB980B9E4EA4E7AC2D3FF /* ScreenshotDemoSeeder.swift */; };
 		1B738CC9874B96F18ACFEA6A /* YohakuExperiencePolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA5DD48A150FE24098DC775C /* YohakuExperiencePolicyTests.swift */; };
-		1F1ABA4430822A14963C6D36 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 076F95DE1574C1F7C2FD66D7 /* InfoPlist.strings */; };
+		2932FD54AF016F321CF11194 /* PeriodPager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1B0B5BFF1EC2420C3A614B2 /* PeriodPager.swift */; };
 		2990537E08BBB6A2E0D29BB5 /* AdConsentManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1073B44E97149119A726B64 /* AdConsentManager.swift */; };
 		2DC23489DC38359461E4C6F4 /* SupportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 860048F9494465792472FA38 /* SupportService.swift */; };
 		360AB918DDF22982C586E598 /* AdDisplayPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77BD3D06BAB59B74915CF73E /* AdDisplayPolicyTests.swift */; };
 		3CFAE99A42E88DC224AE2DBE /* AddYohakuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA6EA2DC1850379A76048D35 /* AddYohakuView.swift */; };
 		3DCDECDB3ADBF80334B8856F /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECE43DAE1E6617C993B05CD1 /* TodayView.swift */; };
+		3FC315B47860297E4DFF6C98 /* CalendarBehaviorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1ACE5C4B744FB55507AD76A1 /* CalendarBehaviorTests.swift */; };
 		3FE61772F8CF28D995E60E1F /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 6EB770627E34D2560B52F828 /* Localizable.xcstrings */; };
+		41CB4E93E684BF33F2A9F1EA /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F6C82063EA92625669CCA706 /* InfoPlist.xcstrings */; };
 		440F3BBA3B399522507C3F48 /* WeekView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 870B6E792B885AD5F5EDA693 /* WeekView.swift */; };
 		598FC3D9D83CDC3352441417 /* YohakuBlock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1A4A4F61195C5164C7DE79 /* YohakuBlock.swift */; };
 		64D607EF9A676CF1DD6A57D1 /* YohakuExperienceUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFA22930B2811E2E60D4F972 /* YohakuExperienceUITests.swift */; };
-		68C8CAE6F7C4D95D604E9279 /* KeyboardObserver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17C36C2BE935E655B137533E /* KeyboardObserver.swift */; };
 		68F1FCE9687A9745D0792862 /* ReviewRequestPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF35C10925A30FB9D1143D76 /* ReviewRequestPolicy.swift */; };
+		6F8681A8C8E7432FC92C24A2 /* AppInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE1FB1A9E5908DA446F57827 /* AppInfo.swift */; };
 		78141451B4BB24DF29D8F70F /* AdDisplayPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5E17284B4A6F3AE3B624FA1 /* AdDisplayPolicy.swift */; };
 		785D8A267EB3FBF192930277 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69AC1F0D5843EABED8542210 /* RootTabView.swift */; };
 		834D621AE258F5DE34DAA205 /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98FD93A888C50554836CA837 /* EmptyStateView.swift */; };
 		875ACA2E68BB1DE03ACC605C /* YohakuApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBDCDDF786D1144B611B3E24 /* YohakuApp.swift */; };
+		8801EEA60218D7E551D4B0E6 /* LaunchOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49CCA030623F37D481A25B48 /* LaunchOptions.swift */; };
 		890E5D7F2BC4A52EA3002367 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 6C8E96DD5AAEDE13AD78FBA9 /* GoogleMobileAds */; };
+		93015224BC2BA21173B9B2CB /* LocalizationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80D217656E930443547293BF /* LocalizationTests.swift */; };
 		A1952FA2E27B71A401AE5DD0 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2235A2B380E063EB2C2A8B4 /* OnboardingView.swift */; };
 		A7CD9443CB612B825D6CA8AF /* YohakuReflection.swift in Sources */ = {isa = PBXBuildFile; fileRef = D91DF2A4E9573521CB07259D /* YohakuReflection.swift */; };
-		AA4B4116E391B5BB1FF2B802 /* AdaptiveBannerAd.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE3BD1310E5E013F26975FB1 /* AdaptiveBannerAd.swift */; };
+		B46337D7B3918942FCE721C5 /* YohakuBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89E8DFD68D14F4997170733A /* YohakuBanner.swift */; };
 		B68E5AE9300622F4FE8A6733 /* YohakuBlockCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3388FFBA7CB6D1E613CE085A /* YohakuBlockCard.swift */; };
 		B71E8A71E066B573F3B8F8D1 /* BrandMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3B521A3F6BD4673EE055EBF /* BrandMark.swift */; };
 		CEF1BBACFACC7A82ECDF7686 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 4DA9299B5B10AC39EA9ECAAA /* PrivacyInfo.xcprivacy */; };
+		D2E7AD5151AC70D166E9908F /* MonoToggleStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC015AF8CC386615CEBD1278 /* MonoToggleStyle.swift */; };
 		D675F45005BFAE3AB46C7114 /* AppStoreScreenshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F674F5169F0D97277931A332 /* AppStoreScreenshotTests.swift */; };
 		F3A5EAEE03304D28D6902C83 /* AppearanceApplier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99F377889FA31EAA5176245A /* AppearanceApplier.swift */; };
 		F7E84CE573C51AA864B511AB /* DateHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78A9E89FFD6C51B7C9B71B07 /* DateHelpers.swift */; };
@@ -65,12 +71,13 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		17C36C2BE935E655B137533E /* KeyboardObserver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardObserver.swift; sourceTree = "<group>"; };
-		265B2388D4084C85EDC74EF8 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		01CE751D0880B7C7D8E04FE2 /* ContactView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactView.swift; sourceTree = "<group>"; };
+		1ACE5C4B744FB55507AD76A1 /* CalendarBehaviorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarBehaviorTests.swift; sourceTree = "<group>"; };
 		300F72BC7027617A79805FD4 /* ContentHeightPreferenceKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentHeightPreferenceKey.swift; sourceTree = "<group>"; };
 		314A97A44EE3FE18D4CCA35A /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		3388FFBA7CB6D1E613CE085A /* YohakuBlockCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YohakuBlockCard.swift; sourceTree = "<group>"; };
 		44CAB980B9E4EA4E7AC2D3FF /* ScreenshotDemoSeeder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotDemoSeeder.swift; sourceTree = "<group>"; };
+		49CCA030623F37D481A25B48 /* LaunchOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchOptions.swift; sourceTree = "<group>"; };
 		4DA9299B5B10AC39EA9ECAAA /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		69AC1F0D5843EABED8542210 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
 		6C09B8DB2B4F4CD4BA607804 /* YohakuUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = YohakuUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -80,8 +87,10 @@
 		78A9E89FFD6C51B7C9B71B07 /* DateHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateHelpers.swift; sourceTree = "<group>"; };
 		7A1A4A4F61195C5164C7DE79 /* YohakuBlock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YohakuBlock.swift; sourceTree = "<group>"; };
 		7AF7E8F9029F435EED2B26CF /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
+		80D217656E930443547293BF /* LocalizationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationTests.swift; sourceTree = "<group>"; };
 		860048F9494465792472FA38 /* SupportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportService.swift; sourceTree = "<group>"; };
 		870B6E792B885AD5F5EDA693 /* WeekView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeekView.swift; sourceTree = "<group>"; };
+		89E8DFD68D14F4997170733A /* YohakuBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YohakuBanner.swift; sourceTree = "<group>"; };
 		98FD93A888C50554836CA837 /* EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStateView.swift; sourceTree = "<group>"; };
 		99F377889FA31EAA5176245A /* AppearanceApplier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceApplier.swift; sourceTree = "<group>"; };
 		9E9627DF73BE475A3497475B /* ReflectionPromptCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReflectionPromptCard.swift; sourceTree = "<group>"; };
@@ -96,17 +105,19 @@
 		C31F952F4FE199553764631D /* YohakuTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = YohakuTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C4EBB3AC8EAA0431723B3466 /* AppearanceMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceMode.swift; sourceTree = "<group>"; };
 		CB3D8B3540EBE8145B1AEDAD /* LegalDocumentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegalDocumentView.swift; sourceTree = "<group>"; };
+		CE1FB1A9E5908DA446F57827 /* AppInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInfo.swift; sourceTree = "<group>"; };
 		CE5F4974B81AF775AFB52DD1 /* Yohaku.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Yohaku.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D5E17284B4A6F3AE3B624FA1 /* AdDisplayPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdDisplayPolicy.swift; sourceTree = "<group>"; };
 		D91DF2A4E9573521CB07259D /* YohakuReflection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YohakuReflection.swift; sourceTree = "<group>"; };
 		DA5DD48A150FE24098DC775C /* YohakuExperiencePolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YohakuExperiencePolicyTests.swift; sourceTree = "<group>"; };
 		DA6EA2DC1850379A76048D35 /* AddYohakuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddYohakuView.swift; sourceTree = "<group>"; };
 		DBDCDDF786D1144B611B3E24 /* YohakuApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YohakuApp.swift; sourceTree = "<group>"; };
-		DE3BD1310E5E013F26975FB1 /* AdaptiveBannerAd.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdaptiveBannerAd.swift; sourceTree = "<group>"; };
+		DC015AF8CC386615CEBD1278 /* MonoToggleStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonoToggleStyle.swift; sourceTree = "<group>"; };
+		E1B0B5BFF1EC2420C3A614B2 /* PeriodPager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeriodPager.swift; sourceTree = "<group>"; };
 		E3B521A3F6BD4673EE055EBF /* BrandMark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandMark.swift; sourceTree = "<group>"; };
 		ECE43DAE1E6617C993B05CD1 /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
 		F674F5169F0D97277931A332 /* AppStoreScreenshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStoreScreenshotTests.swift; sourceTree = "<group>"; };
-		FA64B2DB03FF2C58599786D8 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		F6C82063EA92625669CCA706 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -127,9 +138,10 @@
 				D5E17284B4A6F3AE3B624FA1 /* AdDisplayPolicy.swift */,
 				99F377889FA31EAA5176245A /* AppearanceApplier.swift */,
 				C4EBB3AC8EAA0431723B3466 /* AppearanceMode.swift */,
+				CE1FB1A9E5908DA446F57827 /* AppInfo.swift */,
 				300F72BC7027617A79805FD4 /* ContentHeightPreferenceKey.swift */,
 				78A9E89FFD6C51B7C9B71B07 /* DateHelpers.swift */,
-				17C36C2BE935E655B137533E /* KeyboardObserver.swift */,
+				49CCA030623F37D481A25B48 /* LaunchOptions.swift */,
 				7AF7E8F9029F435EED2B26CF /* NotificationManager.swift */,
 				AF35C10925A30FB9D1143D76 /* ReviewRequestPolicy.swift */,
 				44CAB980B9E4EA4E7AC2D3FF /* ScreenshotDemoSeeder.swift */,
@@ -152,6 +164,7 @@
 			isa = PBXGroup;
 			children = (
 				DA6EA2DC1850379A76048D35 /* AddYohakuView.swift */,
+				01CE751D0880B7C7D8E04FE2 /* ContactView.swift */,
 				CB3D8B3540EBE8145B1AEDAD /* LegalDocumentView.swift */,
 				A2C240DE3A181745C5FFFFF6 /* MonthView.swift */,
 				C2235A2B380E063EB2C2A8B4 /* OnboardingView.swift */,
@@ -171,7 +184,6 @@
 				4DA9299B5B10AC39EA9ECAAA /* PrivacyInfo.xcprivacy */,
 				DBDCDDF786D1144B611B3E24 /* YohakuApp.swift */,
 				A2354F1AEEB0C08854B161C0 /* Components */,
-				076F95DE1574C1F7C2FD66D7 /* InfoPlist.strings */,
 				A9E41D5E95DF91A066D23340 /* Models */,
 				B95D246898CAA8282CC58DD9 /* Resources */,
 				A28C0E495A49A163C85F35FB /* Services */,
@@ -185,6 +197,8 @@
 			isa = PBXGroup;
 			children = (
 				77BD3D06BAB59B74915CF73E /* AdDisplayPolicyTests.swift */,
+				1ACE5C4B744FB55507AD76A1 /* CalendarBehaviorTests.swift */,
+				80D217656E930443547293BF /* LocalizationTests.swift */,
 				BF8525CC5C9523FFB7AD9508 /* SupportFormTests.swift */,
 				DA5DD48A150FE24098DC775C /* YohakuExperiencePolicyTests.swift */,
 			);
@@ -194,10 +208,12 @@
 		A2354F1AEEB0C08854B161C0 /* Components */ = {
 			isa = PBXGroup;
 			children = (
-				DE3BD1310E5E013F26975FB1 /* AdaptiveBannerAd.swift */,
 				E3B521A3F6BD4673EE055EBF /* BrandMark.swift */,
 				98FD93A888C50554836CA837 /* EmptyStateView.swift */,
+				DC015AF8CC386615CEBD1278 /* MonoToggleStyle.swift */,
+				E1B0B5BFF1EC2420C3A614B2 /* PeriodPager.swift */,
 				9E9627DF73BE475A3497475B /* ReflectionPromptCard.swift */,
+				89E8DFD68D14F4997170733A /* YohakuBanner.swift */,
 				3388FFBA7CB6D1E613CE085A /* YohakuBlockCard.swift */,
 			);
 			path = Components;
@@ -233,6 +249,7 @@
 		B95D246898CAA8282CC58DD9 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				F6C82063EA92625669CCA706 /* InfoPlist.xcstrings */,
 				6EB770627E34D2560B52F828 /* Localizable.xcstrings */,
 			);
 			path = Resources;
@@ -372,7 +389,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				14C2462A51DE570345CC0AE0 /* Assets.xcassets in Resources */,
-				1F1ABA4430822A14963C6D36 /* InfoPlist.strings in Resources */,
+				41CB4E93E684BF33F2A9F1EA /* InfoPlist.xcstrings in Resources */,
 				3FE61772F8CF28D995E60E1F /* Localizable.xcstrings in Resources */,
 				CEF1BBACFACC7A82ECDF7686 /* PrivacyInfo.xcprivacy in Resources */,
 			);
@@ -410,19 +427,22 @@
 			files = (
 				2990537E08BBB6A2E0D29BB5 /* AdConsentManager.swift in Sources */,
 				78141451B4BB24DF29D8F70F /* AdDisplayPolicy.swift in Sources */,
-				AA4B4116E391B5BB1FF2B802 /* AdaptiveBannerAd.swift in Sources */,
 				3CFAE99A42E88DC224AE2DBE /* AddYohakuView.swift in Sources */,
+				6F8681A8C8E7432FC92C24A2 /* AppInfo.swift in Sources */,
 				F3A5EAEE03304D28D6902C83 /* AppearanceApplier.swift in Sources */,
 				1691D8642BC97A213D44EBA9 /* AppearanceMode.swift in Sources */,
 				B71E8A71E066B573F3B8F8D1 /* BrandMark.swift in Sources */,
+				09118C8426997FCADC51BE0F /* ContactView.swift in Sources */,
 				FAB2D12AEE4A590319E1E9AF /* ContentHeightPreferenceKey.swift in Sources */,
 				F7E84CE573C51AA864B511AB /* DateHelpers.swift in Sources */,
 				834D621AE258F5DE34DAA205 /* EmptyStateView.swift in Sources */,
-				68C8CAE6F7C4D95D604E9279 /* KeyboardObserver.swift in Sources */,
+				8801EEA60218D7E551D4B0E6 /* LaunchOptions.swift in Sources */,
 				FCC12A1451CBBFC36CEDB7BD /* LegalDocumentView.swift in Sources */,
+				D2E7AD5151AC70D166E9908F /* MonoToggleStyle.swift in Sources */,
 				13447149DBF9BD3A3E89B21C /* MonthView.swift in Sources */,
 				012BE91CE516F1A5D2EC1761 /* NotificationManager.swift in Sources */,
 				A1952FA2E27B71A401AE5DD0 /* OnboardingView.swift in Sources */,
+				2932FD54AF016F321CF11194 /* PeriodPager.swift in Sources */,
 				1489BB258FE2AD0446CC606E /* ReflectionPromptCard.swift in Sources */,
 				68F1FCE9687A9745D0792862 /* ReviewRequestPolicy.swift in Sources */,
 				785D8A267EB3FBF192930277 /* RootTabView.swift in Sources */,
@@ -433,6 +453,7 @@
 				3DCDECDB3ADBF80334B8856F /* TodayView.swift in Sources */,
 				440F3BBA3B399522507C3F48 /* WeekView.swift in Sources */,
 				875ACA2E68BB1DE03ACC605C /* YohakuApp.swift in Sources */,
+				B46337D7B3918942FCE721C5 /* YohakuBanner.swift in Sources */,
 				598FC3D9D83CDC3352441417 /* YohakuBlock.swift in Sources */,
 				B68E5AE9300622F4FE8A6733 /* YohakuBlockCard.swift in Sources */,
 				A7CD9443CB612B825D6CA8AF /* YohakuReflection.swift in Sources */,
@@ -444,6 +465,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				360AB918DDF22982C586E598 /* AdDisplayPolicyTests.swift in Sources */,
+				3FC315B47860297E4DFF6C98 /* CalendarBehaviorTests.swift in Sources */,
+				93015224BC2BA21173B9B2CB /* LocalizationTests.swift in Sources */,
 				0158D1BE92CEC2A1AF4575E3 /* SupportFormTests.swift in Sources */,
 				1B738CC9874B96F18ACFEA6A /* YohakuExperiencePolicyTests.swift in Sources */,
 			);
@@ -472,18 +495,6 @@
 			targetProxy = 8DF2A04069264F461397B5B0 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
-
-/* Begin PBXVariantGroup section */
-		076F95DE1574C1F7C2FD66D7 /* InfoPlist.strings */ = {
-			isa = PBXVariantGroup;
-			children = (
-				265B2388D4084C85EDC74EF8 /* en */,
-				FA64B2DB03FF2C58599786D8 /* ja */,
-			);
-			name = InfoPlist.strings;
-			sourceTree = "<group>";
-		};
-/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		04AEBBFD15EAD8C428DFA526 /* Release */ = {
@@ -575,7 +586,7 @@
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = io.tmkch.yohaku;
 				SDKROOT = iphoneos;
-				SWIFT_VERSION = 5.9;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = 1;
 				YOHAKU_APP_STORE_ID = 6798718923;
 				YOHAKU_SITE_BASE_URL = "https://yohaku.tmkch.io/";
@@ -650,7 +661,7 @@
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = io.tmkch.yohaku;
 				SDKROOT = iphoneos;
-				SWIFT_VERSION = 5.9;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = 1;
 				YOHAKU_APP_STORE_ID = 6798718923;
 				YOHAKU_SITE_BASE_URL = "https://yohaku.tmkch.io/";
