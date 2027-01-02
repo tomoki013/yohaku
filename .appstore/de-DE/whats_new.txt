@@ -1,0 +1,5 @@
+• Wochentage in der Monatsansicht hinzugefügt
+• Behoben: Beim Wegwischen der Rückblick-Karte wechselte auch der Tag
+• Behoben: Heute, Woche und Monat blieben nach einem Datumswechsel beim alten Datum
+• Behoben: Beim Öffnen ohne Internetverbindung erschien ein Kauffehler
+• Kontaktformular und Anzeigen zuverlässiger gemacht

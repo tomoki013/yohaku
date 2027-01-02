@@ -1,0 +1,5 @@
+• Dodano dni tygodnia w widoku Miesiąc
+• Naprawiono błąd, przez który odrzucenie karty podsumowania zmieniało też dzień
+• Naprawiono błąd, przez który widoki Dziś, Tydzień i Miesiąc pozostawały przy starej dacie po zmianie dnia
+• Naprawiono błąd zakupu wyświetlany po otwarciu aplikacji offline
+• Zwiększono niezawodność formularza kontaktowego i reklam

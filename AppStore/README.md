@@ -11,7 +11,7 @@
 - 非消耗型IAPで広告を永久に削除
 - Product ID: `io.tmkch.yohaku.removeads`
 - StoreKit 2、購入復元あり、サブスクリプションなし
-- Google Mobile Ads 13.7.0以降、UMP、ATTあり
+- Google Mobile Ads 13.13.0以降、UMP、ATTあり
 - アカウントなし、余白データは端末内保存
 - 独自クラウド同期なし、iPad対象外
 

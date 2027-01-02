@@ -1,0 +1,5 @@
+• Adicionados os dias da semana à tela Mês
+• Corrigido: dispensar o cartão de reflexão também mudava o dia
+• Corrigido: Hoje, Semana e Mês continuavam na data anterior após a mudança de dia
+• Corrigido um erro de compra exibido ao abrir o app sem conexão
+• Melhorada a confiabilidade do formulário de contato e dos anúncios

@@ -1,0 +1,5 @@
+• Ajout des jours de la semaine dans la vue Mois
+• Correction : balayer la carte de bilan changeait aussi le jour affiché
+• Correction : Aujourd'hui, Semaine et Mois restaient sur l'ancienne date après un changement de jour
+• Correction d'une erreur d'achat affichée à l'ouverture hors connexion
+• Amélioration de la fiabilité du formulaire de contact et des publicités

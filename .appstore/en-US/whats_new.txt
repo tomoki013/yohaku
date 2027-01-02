@@ -1,0 +1,5 @@
+• Added weekday labels to the Month view
+• Fixed swiping away the check-in card also changing the day
+• Fixed Today, Week, and Month staying on the old date after the day changes
+• Fixed a purchase error appearing when the app is opened offline
+• Improved the reliability of the contact form and ads

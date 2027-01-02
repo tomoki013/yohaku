@@ -1,0 +1,5 @@
+• Weekdagen toegevoegd aan de weergave Maand
+• Opgelost: bij het wegvegen van de check-inkaart veranderde ook de dag
+• Opgelost: Vandaag, Week en Maand bleven op de oude datum staan nadat de dag was veranderd
+• Opgelost: een aankoopfout verscheen bij het openen zonder internetverbinding
+• Contactformulier en advertenties betrouwbaarder gemaakt
