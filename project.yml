@@ -7,7 +7,7 @@ options:
 packages:
   GoogleMobileAds:
     url: https://github.com/googleads/swift-package-manager-google-mobile-ads.git
-    from: "13.7.0"
+    from: "13.13.0"
 targets:
   Yohaku:
     type: application
@@ -87,7 +87,7 @@ targets:
           - UIInterfaceOrientationPortrait
     settings:
       base:
-        SWIFT_VERSION: "5.9"
+        SWIFT_VERSION: "6.0"
         TARGETED_DEVICE_FAMILY: "1"
         LOCALIZATION_PREFERS_STRING_CATALOGS: YES
         DEVELOPMENT_TEAM: 7GU925RQ99

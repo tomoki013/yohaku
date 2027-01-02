@@ -15,6 +15,7 @@ struct TodayView: View {
     @State private var slideDirection = 1
     @State private var contentHeight: CGFloat?
     @State private var activeReflectionID: UUID?
+    @State private var reflectionCardFrame: CGRect?
 
     private var dayBlocks: [YohakuBlock] {
         blocks.filter { DateHelpers.isSameDay($0.date, displayedDay) }
@@ -42,6 +43,10 @@ struct TodayView: View {
                             onRespond: { respond($0, to: activeReflection) },
                             onDismiss: dismissReflection
                         )
+                        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: {
+                            reflectionCardFrame = $0
+                        }
+                        .onDisappear { reflectionCardFrame = nil }
                         .transition(.move(edge: .top).combined(with: .opacity))
                     }
 
@@ -49,7 +54,7 @@ struct TodayView: View {
                     ZStack(alignment: .top) {
                         dayContent
                             .id(Calendar.current.startOfDay(for: displayedDay))
-                            .transition(pageTransition)
+                            .transition(.period(direction: slideDirection))
                             .measuringContentHeight()
                     }
                     .frame(height: contentHeight, alignment: .top)
@@ -63,17 +68,7 @@ struct TodayView: View {
                 .padding(.bottom, 72)
             }
             .scrollBounceBehavior(.basedOnSize)
-            .simultaneousGesture(
-                DragGesture(minimumDistance: 30)
-                    .onEnded { value in
-                        guard abs(value.translation.width) > abs(value.translation.height) else { return }
-                        if value.translation.width < -40 {
-                            shiftDay(by: 1)
-                        } else if value.translation.width > 40 {
-                            shiftDay(by: -1)
-                        }
-                    }
-            )
+            .onPeriodSwipe(excluding: reflectionCardFrame, perform: shiftDay)
             .background(Color(.systemBackground))
             .overlay(alignment: .bottomTrailing) {
                 addButton
@@ -142,9 +137,7 @@ struct TodayView: View {
     private var dayContent: some View {
         Group {
             if dayBlocks.isEmpty {
-                VStack(alignment: .leading, spacing: 20) {
-                    EmptyStateView(message: isToday ? "empty.today" : "empty.day")
-                }
+                EmptyStateView(message: isToday ? "empty.today" : "empty.day")
             } else {
                 VStack(spacing: 20) {
                     ForEach(dayBlocks) { block in
@@ -170,13 +163,6 @@ struct TodayView: View {
         }
     }
 
-    private var pageTransition: AnyTransition {
-        .asymmetric(
-            insertion: .move(edge: slideDirection > 0 ? .trailing : .leading).combined(with: .opacity),
-            removal: .move(edge: slideDirection > 0 ? .leading : .trailing).combined(with: .opacity)
-        )
-    }
-
     private var addButton: some View {
         Button {
             isAdding = true
@@ -194,35 +180,18 @@ struct TodayView: View {
     }
 
     private var daySelector: some View {
-        HStack(spacing: 16) {
-            Button {
-                shiftDay(by: -1)
-            } label: {
-                Image(systemName: "chevron.backward")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .frame(width: 44, height: 44)
-            }
-            .accessibilityLabel(Text("accessibility.previous_day"))
-
+        PeriodSelector(
+            previousLabel: "accessibility.previous_day",
+            nextLabel: "accessibility.next_day",
+            onShift: shiftDay
+        ) {
             Text(displayedDay, format: .dateTime.month().day().weekday())
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
-                .frame(maxWidth: .infinity)
-
-            Button {
-                shiftDay(by: 1)
-            } label: {
-                Image(systemName: "chevron.forward")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .frame(width: 44, height: 44)
-            }
-            .accessibilityLabel(Text("accessibility.next_day"))
         }
     }
 
-    private func shiftDay(by value: Int) {
+    private func shiftDay(_ value: Int) {
         guard let shifted = Calendar.current.date(byAdding: .day, value: value, to: displayedDay) else { return }
         slideDirection = value
         withAnimation(.easeOut(duration: 0.28)) {
@@ -231,9 +200,8 @@ struct TodayView: View {
     }
 
     private func prepareReflectionIfNeeded() {
-        guard activeReflectionID == nil,
-              !(ProcessInfo.processInfo.arguments.contains("-ScreenshotMode")
-                && !ProcessInfo.processInfo.arguments.contains("-ReflectionPreview")) else { return }
+        guard activeReflection == nil,
+              !LaunchOptions.isScreenshotMode || LaunchOptions.isReflectionPreview else { return }
 
         let candidates = YohakuReflectionPolicy.unpresentedEndedBlocks(from: blocks, now: Date())
         guard let latest = candidates.first else { return }
