@@ -20,8 +20,8 @@ targets:
       path: Yohaku/Info.plist
       properties:
         CFBundleDisplayName: Yohaku
-        CFBundleShortVersionString: "1.0.1"
-        CFBundleVersion: "4"
+        CFBundleShortVersionString: "1.1.0"
+        CFBundleVersion: "5"
         UILaunchScreen:
           UIImageName: LaunchIcon
           UIColorName: LaunchBackground

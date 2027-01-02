@@ -1,0 +1,5 @@
+• Đã thêm tên các ngày trong tuần vào màn hình Tháng
+• Đã sửa lỗi vuốt đóng thẻ kiểm tra cũng làm đổi ngày
+• Đã sửa lỗi Hôm nay, Tuần và Tháng vẫn ở ngày cũ sau khi sang ngày mới
+• Đã sửa lỗi mua hàng hiện ra khi mở ứng dụng lúc ngoại tuyến
+• Cải thiện độ tin cậy của biểu mẫu liên hệ và quảng cáo

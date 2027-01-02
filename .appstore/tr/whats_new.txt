@@ -1,0 +1,5 @@
+• Ay görünümüne haftanın günleri eklendi
+• Kontrol kartı kaydırılarak kapatıldığında günün de değişmesi düzeltildi
+• Gün değiştikten sonra Bugün, Hafta ve Ay görünümlerinin eski tarihte kalması düzeltildi
+• Uygulama çevrimdışı açıldığında görünen satın alma hatası düzeltildi
+• İletişim formunun ve reklamların güvenilirliği iyileştirildi

@@ -1,0 +1,5 @@
+• Aggiunti i giorni della settimana nella vista Mese
+• Risolto un problema per cui, scorrendo via la scheda di riflessione, cambiava anche il giorno
+• Risolto un problema per cui Oggi, Settimana e Mese restavano sulla data precedente dopo il cambio di giorno
+• Risolto un errore di acquisto che appariva aprendo l'app offline
+• Migliorata l'affidabilità del modulo di contatto e degli annunci
