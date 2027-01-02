@@ -1,0 +1,5 @@
+• Se añadieron los días de la semana a la vista Mes
+• Se corrigió que al descartar la tarjeta de reflexión también cambiara el día
+• Se corrigió que Hoy, Semana y Mes siguieran en la fecha anterior tras cambiar el día
+• Se corrigió un error de compra que aparecía al abrir la app sin conexión
+• Se mejoró la fiabilidad del formulario de contacto y de los anuncios

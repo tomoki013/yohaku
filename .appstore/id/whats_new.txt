@@ -1,0 +1,5 @@
+• Menambahkan nama hari di tampilan Bulan
+• Memperbaiki masalah saat kartu refleksi digeser tutup, harinya ikut berubah
+• Memperbaiki Hari Ini, Minggu, dan Bulan yang tetap di tanggal lama setelah hari berganti
+• Memperbaiki kesalahan pembelian yang muncul saat aplikasi dibuka tanpa koneksi
+• Meningkatkan keandalan formulir kontak dan iklan

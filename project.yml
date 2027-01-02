@@ -20,8 +20,8 @@ targets:
       path: Yohaku/Info.plist
       properties:
         CFBundleDisplayName: Yohaku
-        CFBundleShortVersionString: "1.0.1"
-        CFBundleVersion: "4"
+        CFBundleShortVersionString: "1.1.0"
+        CFBundleVersion: "5"
         UILaunchScreen:
           UIImageName: LaunchIcon
           UIColorName: LaunchBackground
@@ -95,10 +95,11 @@ targets:
         YOHAKU_SITE_BASE_URL: https://yohaku.tmkch.io/
         YOHAKU_APP_STORE_ID: "6798718923"
         # Presented as X-Support-Client to the shared support API (api.tmkch.io);
-        # the same value the other apps posting there carry. Empty means no
-        # header is sent, which the API accepts until SUPPORT_CLIENT_KEY is set
-        # there, so this must be filled in before that happens.
-        YOHAKU_SUPPORT_CLIENT_KEY: ""
+        # the same value the other apps posting there carry. It ships in the
+        # binary, so it is a filter and not a credential. SUPPORT_CLIENT_KEY must
+        # not be set on the API until a build carrying this is widely installed:
+        # 1.0.1 and earlier send no key and would be turned away.
+        YOHAKU_SUPPORT_CLIENT_KEY: "cec87aa57c013f3749a1bb1a09cbfa3e5e33048c8dd195d0"
       configs:
         Debug:
           # Google's official iOS test IDs. Never requests the live unit while developing.
