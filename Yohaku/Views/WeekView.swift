@@ -14,12 +14,6 @@ struct WeekView: View {
         DateHelpers.daysOfWeek(containing: displayedWeek)
     }
 
-    private var hasAnyBlockThisWeek: Bool {
-        weekDays.contains { day in
-            blocks.contains { DateHelpers.isSameDay($0.date, day) }
-        }
-    }
-
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -34,7 +28,7 @@ struct WeekView: View {
                     ZStack(alignment: .top) {
                         weekContent
                             .id(weekDays.first)
-                            .transition(pageTransition)
+                            .transition(.period(direction: slideDirection))
                             .measuringContentHeight()
                     }
                     .frame(height: contentHeight, alignment: .top)
@@ -47,17 +41,7 @@ struct WeekView: View {
                 .padding(24)
             }
             .scrollBounceBehavior(.basedOnSize)
-            .simultaneousGesture(
-                DragGesture(minimumDistance: 30)
-                    .onEnded { value in
-                        guard abs(value.translation.width) > abs(value.translation.height) else { return }
-                        if value.translation.width < -40 {
-                            shiftWeek(by: 1)
-                        } else if value.translation.width > 40 {
-                            shiftWeek(by: -1)
-                        }
-                    }
-            )
+            .onPeriodSwipe(perform: shiftWeek)
             .background(Color(.systemBackground))
             .yohakuBanner(
                 isScreenEligible: isSelected,
@@ -74,16 +58,19 @@ struct WeekView: View {
     }
 
     private var weekContent: some View {
-        VStack(spacing: 0) {
-            ForEach(weekDays, id: \.self) { day in
-                dayRow(day)
-                if day != weekDays.last {
+        let days = weekDays
+        let blocksByDay = DateHelpers.blocksByDay(blocks)
+
+        return VStack(spacing: 0) {
+            ForEach(days, id: \.self) { day in
+                dayRow(day, blocks: blocksByDay[day] ?? [])
+                if day != days.last {
                     Divider()
                         .overlay(Color.primary.opacity(0.1))
                 }
             }
 
-            if !hasAnyBlockThisWeek {
+            if days.allSatisfy({ blocksByDay[$0] == nil }) {
                 Text("empty.week")
                     .font(.caption)
                     .foregroundStyle(.tertiary)
@@ -93,25 +80,12 @@ struct WeekView: View {
         }
     }
 
-    private var pageTransition: AnyTransition {
-        .asymmetric(
-            insertion: .move(edge: slideDirection > 0 ? .trailing : .leading).combined(with: .opacity),
-            removal: .move(edge: slideDirection > 0 ? .leading : .trailing).combined(with: .opacity)
-        )
-    }
-
     private var weekSelector: some View {
-        HStack(spacing: 16) {
-            Button {
-                shiftWeek(by: -1)
-            } label: {
-                Image(systemName: "chevron.backward")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .frame(width: 44, height: 44)
-            }
-            .accessibilityLabel(Text("accessibility.previous_week"))
-
+        PeriodSelector(
+            previousLabel: "accessibility.previous_week",
+            nextLabel: "accessibility.next_week",
+            onShift: shiftWeek
+        ) {
             if let first = weekDays.first, let last = weekDays.last {
                 HStack(spacing: 4) {
                     Text(first, format: .dateTime.month().day())
@@ -120,22 +94,11 @@ struct WeekView: View {
                 }
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
-                .frame(maxWidth: .infinity)
             }
-
-            Button {
-                shiftWeek(by: 1)
-            } label: {
-                Image(systemName: "chevron.forward")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .frame(width: 44, height: 44)
-            }
-            .accessibilityLabel(Text("accessibility.next_week"))
         }
     }
 
-    private func shiftWeek(by value: Int) {
+    private func shiftWeek(_ value: Int) {
         guard let shifted = Calendar.current.date(byAdding: .weekOfYear, value: value, to: displayedWeek) else { return }
         slideDirection = value
         withAnimation(.easeOut(duration: 0.28)) {
@@ -143,8 +106,7 @@ struct WeekView: View {
         }
     }
 
-    private func dayRow(_ day: Date) -> some View {
-        let dayBlocks = blocks.filter { DateHelpers.isSameDay($0.date, day) }
+    private func dayRow(_ day: Date, blocks dayBlocks: [YohakuBlock]) -> some View {
         let isToday = DateHelpers.isSameDay(day, Date())
 
         return Button {

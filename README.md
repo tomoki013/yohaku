@@ -20,20 +20,28 @@ Yohaku/
     WeekView.swift
     MonthView.swift
     SettingsView.swift
+    ContactView.swift
     LegalDocumentView.swift
+    OnboardingView.swift
     AddYohakuView.swift
   Components/
     YohakuBlockCard.swift
     EmptyStateView.swift
     BrandMark.swift
+    PeriodPager.swift          日・週・月の切替（ボタン・スワイプ・遷移）
+    YohakuBanner.swift         広告バナーの表示と再試行
+  Services/AdConsentManager.swift
   Services/SupportService.swift
+  Utilities/AppInfo.swift
   Utilities/DateHelpers.swift
+  Utilities/NotificationManager.swift
   Utilities/SupportPurchaseStore.swift
   Resources/Localizable.xcstrings
+  Resources/InfoPlist.xcstrings
   Resources/Yohaku.storekit
 ```
 
-## ビルド方法（Mac + Xcode 15以降）
+## ビルド方法（Mac + Xcode 26.2以降）
 
 ### 方法1: XcodeGen（推奨）
 
@@ -45,7 +53,7 @@ open Yohaku.xcodeproj
 
 ### 方法2: 手動
 
-1. Xcodeで新規 iOS App プロジェクト（SwiftUI / Swift）を `Yohaku` という名前で作成
+1. Xcodeで新規 iOS App プロジェクト（SwiftUI / Swift 6）を `Yohaku` という名前で作成
 2. 自動生成された `ContentView.swift` などを削除し、この `Yohaku/` フォルダの中身をプロジェクトに追加
 3. Deployment Target を iOS 17.0 以上に設定
 4. ビルドして実行

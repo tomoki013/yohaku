@@ -222,31 +222,27 @@ struct AddYohakuView: View {
     }
 
     private func place() {
-        let calendar = Calendar.current
-        let day = calendar.startOfDay(for: date)
-        let placedStartTime = time(startTime, on: day)
-        let placedEndTime = time(endTime, on: day)
-
+        let day = Calendar.current.startOfDay(for: date)
         let trimmedTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
 
         if let block = editingBlock {
             block.title = trimmedTitle
             block.date = day
-            block.startTime = placedStartTime
-            block.endTime = placedEndTime
+            block.startTime = selectedStartTime
+            block.endTime = selectedEndTime
             block.updatedAt = Date()
             NotificationManager.schedule(for: block)
         } else {
             let block = YohakuBlock(
                 title: trimmedTitle,
                 date: day,
-                startTime: placedStartTime,
-                endTime: placedEndTime
+                startTime: selectedStartTime,
+                endTime: selectedEndTime
             )
             modelContext.insert(block)
             try? modelContext.save()
-            NotificationManager.requestInitialAuthorizationIfNeeded { granted in
-                if granted {
+            Task {
+                if await NotificationManager.requestInitialAuthorizationIfNeeded() {
                     NotificationManager.schedule(for: block)
                 }
             }

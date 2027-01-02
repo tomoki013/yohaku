@@ -196,15 +196,7 @@ struct SupportAPIClient: SupportAPIClientProtocol {
         } catch let error as SupportAPIError {
             throw error
         } catch let error as URLError {
-            switch error.code {
-            case .timedOut:
-                throw SupportAPIError.timedOut
-            case .notConnectedToInternet, .networkConnectionLost, .cannotConnectToHost,
-                 .cannotFindHost, .dnsLookupFailed, .internationalRoamingOff, .dataNotAllowed:
-                throw SupportAPIError.networkUnavailable
-            default:
-                throw SupportAPIError.networkUnavailable
-            }
+            throw error.code == .timedOut ? SupportAPIError.timedOut : .networkUnavailable
         } catch {
             throw SupportAPIError.networkUnavailable
         }
@@ -304,13 +296,26 @@ final class SupportViewModel {
         return email.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
+    /// The API has no subject field, so the subject travels at the top of the
+    /// message and counts toward the message's limit.
+    var outgoingMessage: String {
+        let prefix = NSLocalizedString("support.subject_prefix", comment: "")
+        let trimmedSubject = subject.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmedMessage = message.trimmingCharacters(in: .whitespacesAndNewlines)
+        return "\(prefix): \(trimmedSubject)\n\n\(trimmedMessage)"
+    }
+
+    /// Lengths are measured in UTF-16 units because that is how the API counts
+    /// them; an emoji is one `Character` here and two or more units there.
     var canSubmit: Bool {
         let trimmedSubject = subject.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmedMessage = message.trimmingCharacters(in: .whitespacesAndNewlines)
         return (!requiresEmail || isEmailValid) &&
-            name.count <= 100 &&
+            name.utf16.count <= 100 &&
             !trimmedSubject.isEmpty &&
             trimmedSubject.count <= 200 &&
-            (10...5000).contains(message.count) &&
+            trimmedMessage.count >= 10 &&
+            outgoingMessage.utf16.count <= 5000 &&
             !isSubmitting
     }
 
@@ -326,11 +331,11 @@ final class SupportViewModel {
             category: category,
             name: name.trimmingCharacters(in: .whitespacesAndNewlines),
             email: outgoingEmail,
-            message: "\(NSLocalizedString("support.subject_prefix", comment: "")): \(subject.trimmingCharacters(in: .whitespacesAndNewlines))\n\n\(message)",
+            message: outgoingMessage,
             appVersion: AppInfo.version,
-            buildNumber: Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "1",
+            buildNumber: AppInfo.build,
             osVersion: "\(UIDevice.current.systemName) \(UIDevice.current.systemVersion)",
-            locale: Locale.current.identifier,
+            locale: Self.apiLocale(.current),
             submittedAt: Date(),
             website: ""
         )
@@ -344,6 +349,13 @@ final class SupportViewModel {
         } catch {
             state = .failure(.networkUnavailable)
         }
+    }
+
+    /// Language and region only. A non-default calendar or region is appended to
+    /// the identifier as `@calendar=…;rg=…`, which overruns the 30 characters
+    /// the API accepts and would have the whole inquiry rejected.
+    static func apiLocale(_ locale: Locale) -> String {
+        String(locale.identifier.prefix { $0 != "@" })
     }
 
     func startNewInquiry() {

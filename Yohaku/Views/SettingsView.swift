@@ -2,69 +2,6 @@ import SwiftUI
 import SwiftData
 import UIKit
 
-enum AppInfo {
-    private static var configuredSiteURL: URL {
-        let configuredValue = Bundle.main.object(forInfoDictionaryKey: "YohakuSiteBaseURL") as? String
-        return URL(string: configuredValue ?? "") ??
-            URL(string: "https://yohaku.tmkch.io/")!
-    }
-
-    static let officialSiteURL = configuredSiteURL
-    static let privacyPolicyURL = configuredSiteURL.appending(path: "privacy", directoryHint: .notDirectory)
-    static let termsURL = configuredSiteURL.appending(path: "terms", directoryHint: .notDirectory)
-    static let commercialTransactionsURL = configuredSiteURL.appending(
-        path: "commercial-transactions",
-        directoryHint: .notDirectory
-    )
-    static let supportEmail = "support@tmkch.io"
-    static let supportEmailURL = URL(string: "mailto:support@tmkch.io?subject=Yohaku")!
-    static let developerAppsURL = URL(string: "https://tmkch.io/apps")!
-    static let developerName = "Tomokichi Studio"
-
-    static let legalEnactedDate = DateComponents(
-        calendar: .init(identifier: .gregorian),
-        year: 2026,
-        month: 7,
-        day: 29
-    ).date!
-    static let legalLastUpdatedDate = DateComponents(
-        calendar: .init(identifier: .gregorian),
-        year: 2026,
-        month: 8,
-        day: 4
-    ).date!
-
-    static var appStoreID: String? {
-        guard let value = Bundle.main.object(forInfoDictionaryKey: "YohakuAppStoreID") as? String,
-              !value.isEmpty,
-              value != "0000000000" else {
-            return nil
-        }
-        return value
-    }
-    static var appStoreProductURL: URL? {
-        appStoreID.flatMap { URL(string: "https://apps.apple.com/app/id\($0)") }
-    }
-    static var appStoreReviewURL: URL? {
-        appStoreID.flatMap { URL(string: "https://apps.apple.com/app/id\($0)?action=write-review") }
-    }
-
-    /// TestFlight installs carry a sandbox receipt. Diagnostics gated on this
-    /// never reach an App Store customer.
-    static var isTestFlightBuild: Bool {
-        #if DEBUG
-        return true
-        #else
-        return Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
-        #endif
-    }
-
-    static var version: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
-    }
-
-}
-
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
@@ -73,6 +10,7 @@ struct SettingsView: View {
     @AppStorage("appearanceMode") private var appearanceMode = AppearanceMode.system.rawValue
     @AppStorage("notificationsEnabled") private var notificationsEnabled = false
     @State private var isShowingDeniedAlert = false
+    @State private var showsAdDiagnostics = false
     @Query private var blocks: [YohakuBlock]
 
     var body: some View {
@@ -88,9 +26,7 @@ struct SettingsView: View {
                         notificationRow
                         rowDivider
                         Button {
-                            if let url = URL(string: UIApplication.openSettingsURLString) {
-                                openURL(url)
-                            }
+                            openSystemSettings()
                         } label: {
                             row(
                                 title: "settings.language",
@@ -110,7 +46,7 @@ struct SettingsView: View {
                                 )
                             }
                         }
-                        if AppInfo.isTestFlightBuild && !purchaseStore.hasRemovedAds {
+                        if showsAdDiagnostics && !purchaseStore.hasRemovedAds {
                             rowDivider
                             adDiagnosticsRow
                         }
@@ -243,9 +179,7 @@ struct SettingsView: View {
             }
             .alert("notification.denied.title", isPresented: $isShowingDeniedAlert) {
                 Button("action.open_settings") {
-                    if let url = URL(string: UIApplication.openSettingsURLString) {
-                        openURL(url)
-                    }
+                    openSystemSettings()
                 }
                 Button("action.close", role: .cancel) {}
             } message: {
@@ -266,6 +200,9 @@ struct SettingsView: View {
             }
         }
         .tint(.primary)
+        .task {
+            showsAdDiagnostics = await AppInfo.isTestFlightBuild()
+        }
     }
 
     private var appHeader: some View {
@@ -398,8 +335,8 @@ struct SettingsView: View {
         .padding(15)
         .onChange(of: notificationsEnabled) { _, enabled in
             if enabled {
-                NotificationManager.requestAuthorization { granted in
-                    if granted {
+                Task {
+                    if await NotificationManager.requestAuthorization() {
                         NotificationManager.rescheduleAll(blocks)
                     } else {
                         notificationsEnabled = false
@@ -444,7 +381,7 @@ struct SettingsView: View {
                     .foregroundStyle(.secondary)
             }
             Spacer()
-            Image(systemName: "chevron.right")
+            Image(systemName: "chevron.forward")
                 .font(.caption)
                 .foregroundStyle(.tertiary)
         }
@@ -457,7 +394,7 @@ struct SettingsView: View {
             Text(title)
                 .font(.subheadline)
             Spacer()
-            Image(systemName: "chevron.right")
+            Image(systemName: "chevron.forward")
                 .font(.caption)
                 .foregroundStyle(.tertiary)
         }
@@ -486,211 +423,13 @@ struct SettingsView: View {
             .padding(.leading, 15)
     }
 
+    private func openSystemSettings() {
+        guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
+        openURL(url)
+    }
+
     private var currentYear: Int {
         Calendar.current.component(.year, from: Date())
-    }
-}
-
-struct MonoToggleStyle: ToggleStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        Button {
-            configuration.isOn.toggle()
-        } label: {
-            HStack {
-                configuration.label
-                Spacer()
-                Capsule()
-                    .fill(configuration.isOn ? Color.primary : Color.primary.opacity(0.15))
-                    .frame(width: 52, height: 32)
-                    .overlay(alignment: configuration.isOn ? .trailing : .leading) {
-                        Circle()
-                            .fill(Color(.systemBackground))
-                            .overlay {
-                                Circle()
-                                    .stroke(Color.primary.opacity(0.2), lineWidth: 1)
-                            }
-                            .padding(3)
-                    }
-            }
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .animation(.easeInOut(duration: 0.18), value: configuration.isOn)
-    }
-}
-
-struct ContactView: View {
-    @State private var viewModel = SupportViewModel()
-    @FocusState private var focusedField: Field?
-
-    private enum Field {
-        case name
-        case subject
-        case message
-        case email
-    }
-
-    var body: some View {
-        Group {
-            if case .success(let response) = viewModel.state {
-                ContentUnavailableView {
-                    Label("support.success.title", systemImage: "checkmark.circle")
-                } description: {
-                    Text("support.success.message")
-                } actions: {
-                    Button("support.new_inquiry") {
-                        viewModel.startNewInquiry()
-                    }
-                }
-                .accessibilityValue(Text(verbatim: response.requestId.uuidString))
-            } else {
-                form
-            }
-        }
-        .navigationTitle("settings.contact")
-        .navigationBarTitleDisplayMode(.inline)
-    }
-
-    private var form: some View {
-        Form {
-            Section {
-                Picker("settings.contact.category", selection: $viewModel.category) {
-                    ForEach(SupportCategory.allCases) { category in
-                        Text(LocalizedStringKey(category.localizationKey))
-                            .tag(category)
-                    }
-                }
-
-                field("support.name", isRequired: false) {
-                    TextField("support.name.placeholder", text: $viewModel.name)
-                        .textContentType(.name)
-                        .focused($focusedField, equals: .name)
-                        .submitLabel(.next)
-                        .onSubmit { focusedField = .subject }
-                        .accessibilityIdentifier("support-name")
-                }
-
-                field("settings.contact.subject", isRequired: true) {
-                    TextField("support.subject.placeholder", text: $viewModel.subject)
-                        .focused($focusedField, equals: .subject)
-                        .submitLabel(.next)
-                        // Never send focus to the address field from here: it
-                        // is not on screen unless a reply was asked for, and
-                        // focusing a hidden field leaves the keyboard up with
-                        // nothing to type into.
-                        .onSubmit { focusedField = .message }
-                        .accessibilityIdentifier("support-subject")
-                }
-
-                field("support.message.label", isRequired: true) {
-                    TextEditor(text: $viewModel.message)
-                        .frame(minHeight: 180)
-                        .focused($focusedField, equals: .message)
-                        .overlay(alignment: .topLeading) {
-                            if viewModel.message.isEmpty {
-                                Text("settings.contact.message")
-                                    .foregroundStyle(.tertiary)
-                                    .padding(.top, 8)
-                                    .allowsHitTesting(false)
-                            }
-                        }
-                        .accessibilityIdentifier("support-message")
-                }
-            } footer: {
-                Text("settings.contact.api_privacy")
-            }
-
-            // Below the message, not above it: whether you want an answer is a
-            // decision about what you have just written.
-            Section {
-                if viewModel.showsReplyToggle {
-                    Toggle("support.reply.title", isOn: $viewModel.wantsReply)
-                        .font(.subheadline.weight(.medium))
-                        .tint(.primary)
-                        .accessibilityIdentifier("support-wants-reply")
-                }
-
-                if viewModel.requiresEmail {
-                    field("settings.contact.email", isRequired: true) {
-                        TextField(text: $viewModel.email) {
-                            Text(verbatim: "name@example.com")
-                        }
-                        .textContentType(.emailAddress)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                        .keyboardType(.emailAddress)
-                        .focused($focusedField, equals: .email)
-                        .submitLabel(.done)
-                        .accessibilityIdentifier("support-email")
-                    }
-                }
-            } footer: {
-                if viewModel.showsReplyToggle {
-                    Text("support.reply.note")
-                }
-            }
-
-            if case .failure(let error) = viewModel.state {
-                Section {
-                    Label {
-                        Text(error.localizedDescription)
-                    } icon: {
-                        Image(systemName: "exclamationmark.triangle")
-                            .foregroundStyle(.red)
-                    }
-                }
-            }
-
-            Section {
-                Button {
-                    Task { await viewModel.submit() }
-                } label: {
-                    HStack {
-                        if viewModel.isSubmitting {
-                            ProgressView()
-                        } else {
-                            Image(systemName: "paperplane")
-                        }
-                        Text(viewModel.isSubmitting ? "support.submitting" : "support.submit")
-                    }
-                    .frame(maxWidth: .infinity)
-                }
-                .disabled(!viewModel.canSubmit)
-                .accessibilityIdentifier("support-submit")
-            }
-        }
-    }
-
-    private func field(
-        _ title: LocalizedStringKey,
-        isRequired: Bool,
-        @ViewBuilder control: () -> some View
-    ) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            fieldLabel(title, isRequired: isRequired)
-            control()
-        }
-        .padding(.vertical, 4)
-    }
-
-    /// Every field says which it is, in the same place and the same shape. The
-    /// form used to mark only the optional ones, which left the rest meaning
-    /// "required" by inference — and the address said "optional" while refusing
-    /// to send without it.
-    private func fieldLabel(_ title: LocalizedStringKey, isRequired: Bool) -> some View {
-        HStack(spacing: 6) {
-            Text(title)
-                .font(.subheadline.weight(.medium))
-            Text(isRequired ? "support.required" : "support.optional")
-                .font(.caption2.weight(.bold))
-                .foregroundStyle(isRequired ? Color(.systemBackground) : Color.secondary)
-                .padding(.horizontal, 6)
-                .padding(.vertical, 2)
-                .background(
-                    isRequired ? Color.primary : Color.primary.opacity(0.1),
-                    in: RoundedRectangle(cornerRadius: 5, style: .continuous)
-                )
-        }
     }
 }
 
