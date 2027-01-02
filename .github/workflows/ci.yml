@@ -6,12 +6,20 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-checks-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: Build (iOS Simulator)
-    runs-on: macos-15
+    # PRs use standard Intel capacity. Keep main on macos-15 for native architecture coverage.
+    runs-on: ${{ github.event_name == 'pull_request' && 'macos-15-intel' || 'macos-15' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
 
       - name: Install XcodeGen
         run: brew install xcodegen
@@ -27,3 +35,8 @@ jobs:
             -scheme Yohaku \
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO
+      - name: Run unit tests on an available iPhone simulator
+        run: |
+          set -euo pipefail
+          id=$(xcrun simctl list devices available -j | jq -er '[.devices[] | .[] | select(.name | startswith("iPhone"))][0].udid')
+          xcodebuild test -scheme Yohaku -project Yohaku.xcodeproj -destination "platform=iOS Simulator,id=$id" -only-testing:YohakuTests CODE_SIGNING_ALLOWED=NO
