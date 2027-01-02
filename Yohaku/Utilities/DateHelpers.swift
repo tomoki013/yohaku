@@ -57,4 +57,11 @@ enum DateHelpers {
         let weekday = calendar.component(.weekday, from: interval.start)
         return (weekday - calendar.firstWeekday + 7) % 7
     }
+
+    /// One-letter weekday names in the order the month grid lays its columns out.
+    static func weekdaySymbols(in calendar: Calendar = calendar) -> [String] {
+        let symbols = calendar.veryShortStandaloneWeekdaySymbols
+        let offset = calendar.firstWeekday - 1
+        return Array(symbols[offset...] + symbols[..<offset])
+    }
 }

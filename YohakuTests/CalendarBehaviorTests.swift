@@ -59,4 +59,18 @@ final class CalendarBehaviorTests: XCTestCase {
         XCTAssertNil(PeriodSwipe.shift(for: CGSize(width: -50, height: 90), layoutDirection: .leftToRight))
         XCTAssertNil(PeriodSwipe.shift(for: CGSize(width: -35, height: 0), layoutDirection: .leftToRight))
     }
+
+    func testWeekdayHeaderStartsOnTheSameDayAsTheGrid() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.locale = Locale(identifier: "ja_JP")
+
+        calendar.firstWeekday = 1
+        XCTAssertEqual(DateHelpers.weekdaySymbols(in: calendar), ["日", "月", "火", "水", "木", "金", "土"])
+
+        calendar.firstWeekday = 2
+        XCTAssertEqual(DateHelpers.weekdaySymbols(in: calendar), ["月", "火", "水", "木", "金", "土", "日"])
+
+        calendar.firstWeekday = 7
+        XCTAssertEqual(DateHelpers.weekdaySymbols(in: calendar), ["土", "日", "月", "火", "水", "木", "金"])
+    }
 }
