@@ -5,14 +5,6 @@ enum AppearanceMode: String, CaseIterable {
     case light
     case dark
 
-    var colorScheme: ColorScheme? {
-        switch self {
-        case .system: nil
-        case .light: .light
-        case .dark: .dark
-        }
-    }
-
     var uiStyle: UIUserInterfaceStyle {
         switch self {
         case .system: .unspecified

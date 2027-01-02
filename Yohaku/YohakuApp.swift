@@ -12,7 +12,7 @@ struct YohakuApp: App {
     private var isOnboardingPresented: Binding<Bool> {
         Binding(
             get: {
-                !hasCompletedOnboarding && !ProcessInfo.processInfo.arguments.contains("-ScreenshotMode")
+                !hasCompletedOnboarding && !LaunchOptions.isScreenshotMode
             },
             set: { isPresented in
                 if !isPresented {

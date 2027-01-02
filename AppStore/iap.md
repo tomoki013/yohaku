@@ -3,7 +3,7 @@
 - Type: `Non-Consumable`
 - Reference Name: `Remove ads permanently`
 - Product ID: `io.tmkch.yohaku.removeads`
-- Price: 日本で約300円になる価格帯（App Store Connect上の最新価格表から選択）
+- Price: 日本で¥400（公式サイトの規約・`Yohaku.storekit` と同額）
 - Family Sharing: Off
 
 ## 日本語

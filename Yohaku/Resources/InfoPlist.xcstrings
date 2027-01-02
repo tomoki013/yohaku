@@ -1,0 +1,119 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSUserTrackingUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يساعد إذن الإعلانات في دعم تطوير Yohaku من خلال عرض إعلانات أكثر ملاءمة. لا يُستخدم ما تسجله في التطبيق للتتبع أبدًا."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit dieser Erlaubnis zeigt Yohaku passendere Werbung, die die Entwicklung finanziert. Deine Einträge werden nie zum Tracking verwendet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Advertising permission helps fund Yohaku with more relevant ads. Your spaces are never used for tracking."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este permiso ayuda a financiar Yohaku con anuncios más relevantes. Lo que registras en la app nunca se usa para el seguimiento."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette autorisation aide à financer Yohaku grâce à des publicités plus pertinentes. Ce que vous notez dans l’app n’est jamais utilisé pour le suivi."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह अनुमति अधिक प्रासंगिक विज्ञापनों के ज़रिए Yohaku के विकास में मदद करती है। ऐप में दर्ज आपकी जानकारी का उपयोग ट्रैकिंग के लिए कभी नहीं होता।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izin ini membantu mendanai Yohaku melalui iklan yang lebih relevan. Catatan Anda di aplikasi tidak pernah digunakan untuk pelacakan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa autorizzazione aiuta a finanziare Yohaku con annunci più pertinenti. Ciò che registri nell’app non viene mai usato per il tracciamento."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "広告をより適切に表示し、Yohakuの開発を支えるために使用します。余白の内容を追跡に使うことはありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "더 적합한 광고를 표시하여 Yohaku 개발을 지원하는 데 사용됩니다. 앱에 기록한 내용은 추적에 사용되지 않습니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze toestemming helpt Yohaku te bekostigen met relevantere advertenties. Wat je in de app vastlegt, wordt nooit gebruikt voor tracking."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta zgoda pomaga finansować Yohaku dzięki trafniejszym reklamom. Twoje zapisy w aplikacji nigdy nie są używane do śledzenia."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta permissão ajuda a financiar o Yohaku com anúncios mais relevantes. O que você registra no app nunca é usado para rastreamento."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การอนุญาตนี้ช่วยสนับสนุนการพัฒนา Yohaku ด้วยโฆษณาที่เกี่ยวข้องมากขึ้น สิ่งที่คุณบันทึกในแอปจะไม่ถูกใช้เพื่อการติดตาม"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu izin, daha alakalı reklamlarla Yohaku’nun geliştirilmesine destek olur. Uygulamaya kaydettikleriniz asla izleme için kullanılmaz."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quyền này giúp duy trì Yohaku bằng quảng cáo phù hợp hơn. Nội dung bạn ghi trong ứng dụng không bao giờ được dùng để theo dõi."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此权限有助于展示更相关的广告，以支持 Yohaku 的开发。您在 App 中记录的内容绝不会用于跟踪。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此權限有助於顯示更相關的廣告，以支持 Yohaku 的開發。您在 App 中記錄的內容絕不會用於追蹤。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
