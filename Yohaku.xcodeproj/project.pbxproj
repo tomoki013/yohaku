@@ -579,7 +579,7 @@
 				TARGETED_DEVICE_FAMILY = 1;
 				YOHAKU_APP_STORE_ID = 6798718923;
 				YOHAKU_SITE_BASE_URL = "https://yohaku.tmkch.io/";
-				YOHAKU_SUPPORT_CLIENT_KEY = "";
+				YOHAKU_SUPPORT_CLIENT_KEY = cec87aa57c013f3749a1bb1a09cbfa3e5e33048c8dd195d0;
 			};
 			name = Debug;
 		};
@@ -654,7 +654,7 @@
 				TARGETED_DEVICE_FAMILY = 1;
 				YOHAKU_APP_STORE_ID = 6798718923;
 				YOHAKU_SITE_BASE_URL = "https://yohaku.tmkch.io/";
-				YOHAKU_SUPPORT_CLIENT_KEY = "";
+				YOHAKU_SUPPORT_CLIENT_KEY = cec87aa57c013f3749a1bb1a09cbfa3e5e33048c8dd195d0;
 			};
 			name = Release;
 		};
